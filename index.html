@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ta" translate="no" class="scroll-smooth notranslate">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>திருமண விழா அழைப்பிதழ் | M. அஜித்குமார் ♥ C. சோபியா</title>
+
+    <!-- Google Fonts: Noto Serif Tamil, Noto Sans Tamil, & Cinzel Decorative -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tamilSerif: ['"Noto Serif Tamil"', 'serif'],
+                        tamilSans: ['"Noto Sans Tamil"', 'sans-serif'],
+                        royal: ['"Cinzel Decorative"', 'serif'],
+                    },
+                    colors: {
+                        maroon: {
+                            800: '#6B141A',
+                            900: '#4A0B10',
+                            950: '#320509',
+                        },
+                        gold: {
+                            300: '#F5E1A4',
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#AA821B',
+                        },
+                        turmeric: {
+                            50: '#FFFDF5',
+                            100: '#FDF7E2',
+                            200: '#F9EBC3',
+                        },
+                        leaf: {
+                            600: '#2E6F40',
+                            700: '#1E5128',
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(74, 11, 16, 0.14)',
+                        'neon-gold': '0 0 25px rgba(212, 175, 55, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Modern Luxury & Traditional Fusion Styling */
+        body {
+            background-color: #FFFDF5;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(107, 20, 26, 0.08) 0%, transparent 45%),
+                radial-gradient(#D4AF37 0.75px, transparent 0.75px);
+            background-size: 100% 100%, 100% 100%, 28px 28px;
+        }
+
+        .kolam-border {
+            border: 2px solid #D4AF37;
+            box-shadow: 0 0 0 4px #6B141A, 0 0 0 6px #D4AF37, 0 20px 45px -12px rgba(74, 11, 16, 0.22);
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #AA821B 0%, #D4AF37 40%, #8C6218 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .royal-card {
+            background: linear-gradient(180deg, rgba(255, 253, 245, 0.96) 0%, rgba(253, 247, 226, 0.98) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .modern-glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+        }
+
+        /* Welcome Screen Overlay */
+        #welcome-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at top, #6B141A 0%, #320509 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            transition: opacity 0.75s ease, visibility 0.75s ease, transform 0.75s ease;
+        }
+
+        #welcome-overlay.hidden-screen {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+
+        @keyframes enterPulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.75); }
+            70% { box-shadow: 0 0 0 18px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        .enter-btn-pulse {
+            animation: enterPulse 2s infinite;
+        }
+
+        /* Floating Petals Animation */
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) translateX(30px);
+                opacity: 0;
+            }
+        }
+
+        .petal {
+            position: fixed;
+            top: -10%;
+            z-index: 40;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 0 28px rgba(212, 175, 55, 0.9); }
+        }
+
+        .glow-badge {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        /* Modern Vibing & Floating Effects */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes borderShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .vibing-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .vibing-card:hover {
+            transform: translateY(-6px) scale(1.015);
+            box-shadow: 0 20px 35px -10px rgba(107, 20, 26, 0.25), 0 0 20px rgba(212, 175, 55, 0.35);
+            border-color: #D4AF37;
+        }
+
+        .float-emblem {
+            animation: gentleFloat 3.5s ease-in-out infinite;
+        }
+
+        .shimmer-banner {
+            background: linear-gradient(120deg, #4A0B10, #6B141A, #320509, #6B141A);
+            background-size: 300% 300%;
+            animation: borderShimmer 8s ease infinite;
+        }
+
+        @keyframes slowSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spin-slow {
+            animation: slowSpin 24s linear infinite;
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body class="font-tamilSans text-maroon-950 antialiased selection:bg-maroon-800 selection:text-gold-300 overflow-x-hidden notranslate">
+
+    <!-- Welcome Screen Overlay (Opens invitation & starts song.mp3 on tap) -->
+    <div id="welcome-overlay" role="dialog" aria-modal="true">
+        <div class="max-w-md w-full rounded-3xl border-2 border-gold-400/70 bg-maroon-950/80 backdrop-blur-md p-8 shadow-neon-gold space-y-5">
+            <div class="w-20 h-20 mx-auto rounded-full border-2 border-gold-400 bg-maroon-900 flex items-center justify-center shadow-lg float-emblem">
+                <span class="font-royal font-bold text-2xl text-gold-300 tracking-wider">AS</span>
+            </div>
+
+            <div class="space-y-1.5">
+                <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold"
+                   data-ta="மங்கல அழைப்பிதழ்"
+                   data-en="WEDDING INVITATION">
+                    மங்கல அழைப்பிதழ்
+                </p>
+                <h2 class="font-tamilSerif font-extrabold text-2xl sm:text-3xl text-gold-300"
+                    data-ta="M. அஜித்குமார் ♥ C. சோபியா"
+                    data-en="M. Ajithkumar ♥ C. Sobiya">
+                    M. அஜித்குமார் ♥ C. சோபியா
+                </h2>
+                <p class="text-xs sm:text-sm text-turmeric-100/90 pt-1"
+                   data-ta="இசையுடன் அழைப்பிதழைக் காண கீழே உள்ள பட்டனைத் தொடவும்"
+                   data-en="Tap below to open the invitation with music">
+                    இசையுடன் அழைப்பிதழைக் காண கீழே உள்ள பட்டனைத் தொடவும்
+                </p>
+            </div>
+
+            <button type="button" onclick="enterInvitation()"
+                    class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 text-maroon-950 font-extrabold text-sm sm:text-base hover:brightness-110 active:scale-95 transition cursor-pointer enter-btn-pulse flex items-center justify-center gap-2">
+                <span>🎵</span>
+                <span data-ta="உள்ளே செல்லவும் (Open with Song)" data-en="Enter Invitation (Play Song)">உள்ளே செல்லவும் (Open with Song)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Background Wedding Song (Place your 'song.mp3' in the same folder; fallback Carnatic wedding track plays if missing) -->
+    <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+
+    <!-- Floating Flower Petals Container -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- Top Sticky Navigation & Controls with AS Logo Design #1 (Hexagonal Crest Monogram) -->
+    <header class="sticky top-0 z-50 bg-maroon-950/90 backdrop-blur-xl text-turmeric-50 border-b border-gold-500/50 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+            <a href="#top" class="flex items-center gap-3 group">
+                <!-- AS Logo Design #1: Modern Geometric Hexagon Monogram -->
+                <div class="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    <svg class="w-10 h-10 text-gold-400" viewBox="0 0 60 60" fill="none">
+                        <polygon points="30,3 54,16.5 54,43.5 30,57 6,43.5 6,16.5" stroke="currentColor" stroke-width="2" fill="rgba(212, 175, 55, 0.12)"/>
+                        <polygon points="30,7 50,18.5 50,41.5 30,53 10,41.5 10,18.5" stroke="#F5E1A4" stroke-width="0.8" stroke-dasharray="3 2"/>
+                    </svg>
+                    <span class="absolute font-royal font-bold text-xs tracking-wider text-gold-300">A<span class="text-gold-500">&</span>S</span>
+                </div>
+                <span class="font-tamilSerif font-bold text-sm sm:text-base text-gold-300 tracking-wide"
+                      data-ta="அஜித்குமார் ♥ சோபியா"
+                      data-en="Ajithkumar ♥ Sobiya">
+                    அஜித்குமார் ♥ சோபியா
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-turmeric-100">
+                <a href="#couple" class="hover:text-gold-400 transition" data-ta="மணமக்கள்" data-en="Couple">மணமக்கள்</a>
+                <a href="#events" class="hover:text-gold-400 transition" data-ta="நிகழ்வுகள்" data-en="Events">நிகழ்வுகள்</a>
+                <a href="#venues" class="hover:text-gold-400 transition" data-ta="வழித்தடம்" data-en="Venues & Map">வழித்தடம்</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <!-- Background Music Play/Pause Button -->
+                <button onclick="toggleMusic()" id="music-toggle"
+                        class="px-3 py-1.5 rounded-full bg-maroon-800 border border-gold-400/70 text-gold-300 text-xs sm:text-sm font-semibold hover:bg-maroon-900 transition shadow-md flex items-center gap-1.5 cursor-pointer">
+                    <span id="music-icon">🔊</span>
+                    <span id="music-label" data-ta="பாடல்" data-en="Music">பாடல்</span>
+                </button>
+
+                <!-- Language Switcher (Tamil / English) -->
+                <button onclick="toggleLanguage()" id="lang-toggle"
+                        class="px-4 py-1.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-maroon-950 text-xs sm:text-sm font-bold hover:brightness-110 transition shadow-md flex items-center gap-1.5 cursor-pointer">
+                    <span>🌐</span>
+                    <span id="lang-label">English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="top" class="max-w-4xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-10">
+
+        <!-- HERO INVITATION CARD SECTION -->
+        <section class="royal-card kolam-border rounded-3xl p-6 sm:p-10 relative overflow-hidden text-center">
+            <!-- Subtle Background Watermark AS Logo -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-[0.04]">
+                <span class="font-royal font-bold text-[14rem] sm:text-[20rem] text-maroon-900 tracking-tighter">AS</span>
+            </div>
+            
+            <!-- Decorative Corner Banana Leaves & Temple Arch SVG -->
+            <div class="flex justify-between items-start opacity-90 pointer-events-none select-none mb-2">
+                <!-- Left Banana Leaf Motif -->
+                <svg class="w-14 h-14 sm:w-20 sm:h-20 text-leaf-600 transform -rotate-12" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M10,90 Q20,20 90,10 Q75,55 45,75 Q25,88 10,90 Z" fill="#2E6F40"/>
+                    <path d="M10,90 Q45,50 90,10" stroke="#A3D977" stroke-width="2.5" fill="none"/>
+                    <path d="M30,68 L22,48 M45,53 L35,32 M62,38 L52,19 M38,72 L58,64 M53,57 L74,48" stroke="#1E5128" stroke-width="1.5"/>
+                </svg>
+
+                <!-- Center Pillaiyar Suzhi & Divine Blessings -->
+                <div class="flex-1 px-2">
+                    <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-maroon-900 text-gold-400 font-tamilSerif font-bold text-xl border-2 border-gold-500 shadow mb-2">
+                        உ
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] sm:text-xs font-semibold text-maroon-800 leading-relaxed">
+                        <p data-ta="தைலாகுளம் ஸ்ரீ கருப்பசாமி துணை!" data-en="Thailakulam Sri Karuppasamy Thunai!">தைலாகுளம் ஸ்ரீ கருப்பசாமி துணை!</p>
+                        <p data-ta="குருவிகுளம் ஸ்ரீ கருப்பசாமி துணை!" data-en="Kuruvikulam Sri Karuppasamy Thunai!">குருவிகுளம் ஸ்ரீ கருப்பசாமி துணை!</p>
+                    </div>
+                    <p class="text-[11px] sm:text-xs font-semibold text-maroon-800 mt-0.5" data-ta="T. மானகசேரி ஸ்ரீ சப்பாணி முத்தையா துணை!" data-en="T. Managaseri Sri Sappani Muthaiah Thunai!">
+                        T. மானகசேரி ஸ்ரீ சப்பாணி முத்தையா துணை!
+                    </p>
+                </div>
+
+                <!-- Right Banana Leaf Motif -->
+                <svg class="w-14 h-14 sm:w-20 sm:h-20 text-leaf-600 transform rotate-12 scale-x-[-1]" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M10,90 Q20,20 90,10 Q75,55 45,75 Q25,88 10,90 Z" fill="#2E6F40"/>
+                    <path d="M10,90 Q45,50 90,10" stroke="#A3D977" stroke-width="2.5" fill="none"/>
+                    <path d="M30,68 L22,48 M45,53 L35,32 M62,38 L52,19 M38,72 L58,64 M53,57 L74,48" stroke="#1E5128" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <!-- Ornamental Divider -->
+            <div class="flex items-center justify-center gap-3 my-3">
+                <span class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-gold-600"></span>
+                <span class="text-gold-600 text-lg">❖</span>
+                <span class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-gold-600"></span>
+            </div>
+
+            <!-- Main Wedding Title -->
+            <h1 class="font-tamilSerif font-extrabold text-2xl sm:text-4xl md:text-5xl gold-text-gradient tracking-wide drop-shadow-sm my-2"
+                data-ta="திருமண விழா அழைப்பிதழ்"
+                data-en="Wedding Invitation">
+                திருமண விழா அழைப்பிதழ்
+            </h1>
+
+            <p class="text-sm sm:text-base font-medium text-maroon-900 mt-3 max-w-2xl mx-auto leading-relaxed"
+               data-ta="அன்புடையீர், நிகழும் மங்களகரமான ஸ்ரீ பராபவ வருடம் கார்த்திகை மாதம் 27ம் தேதி (13.12.2026) ஞாயிற்றுக் கிழமை வளர்பிறை சதுர்த்தி திதியும் திருவோணம் நட்சத்திரமும் அமிர்தயோகமும் கூடிய சுபயோக சுபதினத்தில் அன்று காலை 6.00 மணிக்கு மேல் 7.50 மணிக்குள் சுபவேளையில் தனுசு லக்கனத்தில்"
+               data-en="Dear Family & Friends, In the auspicious Sri Parabhava Year, Karthigai 27th (Sunday, 13th December 2026), on the sacred occasion of Valarpirai Chaturthi Thithi, Thiruvonam Star, and Amirtha Yogam, between 6:00 AM and 7:50 AM (Dhanusu Lagnam)">
+                அன்புடையீர், நிகழும் மங்களகரமான <span class="font-bold text-maroon-800">ஸ்ரீ பராபவ வருடம் கார்த்திகை மாதம் 27ம் தேதி (13.12.2026) ஞாயிற்றுக் கிழமை</span> வளர்பிறை சதுர்த்தி திதியும் திருவோணம் நட்சத்திரமும் அமிர்தயோகமும் கூடிய சுபயோக சுபதினத்தில் அன்று <span class="font-bold text-maroon-800">காலை 6.00 மணிக்கு மேல் 7.50 மணிக்குள்</span> சுபவேளையில் தனுசு லக்கனத்தில்
+            </p>
+
+            <!-- Couple Highlight Banner -->
+            <div id="couple" class="mt-8 grid grid-cols-1 md:grid-cols-11 gap-6 items-center relative z-10">
+                
+                <!-- GROOM CARD -->
+                <div class="md:col-span-5 modern-glass-card rounded-2xl p-6 shadow-glass vibing-card relative overflow-hidden">
+                    <span class="absolute -bottom-3 -right-2 font-royal font-bold text-6xl text-gold-500/10 select-none pointer-events-none">A</span>
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-maroon-900 text-gold-300 text-xs font-bold mb-2.5 tracking-wide"
+                         data-ta="மணமகன் • திருநிறைச் செல்வன்"
+                         data-en="THE GROOM">
+                        மணமகன் • திருநிறைச் செல்வன்
+                    </div>
+                    <h2 class="font-tamilSerif font-extrabold text-2xl sm:text-3xl text-maroon-800">
+                        <span data-ta="M. அஜித்குமார்" data-en="M. Ajithkumar">M. அஜித்குமார்</span>
+                        <span class="block sm:inline text-sm sm:text-base font-bold text-maroon-900 mt-1">B.Sc., DHI., HDCA.,</span>
+                    </h2>
+                    <p class="text-sm font-semibold text-leaf-700 mt-1.5"
+                       data-ta="(சுகாதார ஆய்வாளர், மாரனேரி)"
+                       data-en="(Health Inspector, Maraneri)">
+                        (சுகாதார ஆய்வாளர், மாரனேரி)
+                    </p>
+                </div>
+
+                <!-- CENTER AUSPICIOUS EMBLEM: AS Logo Design #2 (Royal Floral Mandala Crest) -->
+                <div class="md:col-span-1 flex flex-col items-center justify-center py-2 float-emblem">
+                    <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-maroon-800 via-maroon-900 to-maroon-950 border-2 border-gold-400 flex items-center justify-center shadow-neon-gold glow-badge">
+                        <!-- Rotating Ornamental Mandala Ring -->
+                        <svg class="w-16 h-16 sm:w-20 sm:h-20 text-gold-400/60 spin-slow" viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <circle cx="50" cy="50" r="36" stroke="#F5E1A4" stroke-width="1"/>
+                            <path d="M50 4 L53 12 L50 16 L47 12 Z M50 96 L53 88 L50 84 L47 88 Z M4 50 L12 53 L16 50 L12 47 Z M96 50 L88 53 L84 50 L88 47 Z" fill="currentColor"/>
+                        </svg>
+                        <!-- Interlocking AS Monogram -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="font-royal font-bold text-xl sm:text-2xl text-gold-300 tracking-tighter leading-none drop-shadow">AS</span>
+                            <span class="text-[9px] text-gold-400 tracking-widest uppercase mt-0.5">♥</span>
+                        </div>
+                    </div>
+                    <span class="mt-2 font-tamilSerif font-bold text-xs text-maroon-800" data-ta="சுபம்" data-en="Weds">சுபம்</span>
+                </div>
+
+                <!-- BRIDE CARD -->
+                <div class="md:col-span-5 modern-glass-card rounded-2xl p-6 shadow-glass vibing-card relative overflow-hidden">
+                    <span class="absolute -bottom-3 -right-2 font-royal font-bold text-6xl text-gold-500/10 select-none pointer-events-none">S</span>
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-maroon-900 text-gold-300 text-xs font-bold mb-2.5 tracking-wide"
+                         data-ta="மணமகள் • திருநிறைச் செல்வி"
+                         data-en="THE BRIDE">
+                        மணமகள் • திருநிறைச் செல்வி
+                    </div>
+                    <h2 class="font-tamilSerif font-extrabold text-2xl sm:text-3xl text-maroon-800">
+                        <span data-ta="C. சோபியா" data-en="C. Sobiya">C. சோபியா</span>
+                        <span class="block sm:inline text-sm sm:text-base font-bold text-maroon-900 mt-1">B.Sc., B.Ed.,</span>
+                    </h2>
+                    <p class="text-sm font-semibold text-leaf-700 mt-1.5"
+                       data-ta="(ஆசிரியை)"
+                       data-en="(Teacher)">
+                        (ஆசிரியை)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live Countdown Timer to Muhurtham -->
+            <div class="mt-8 shimmer-banner text-turmeric-50 rounded-2xl p-5 border-2 border-gold-500 shadow-inner">
+                <p class="text-xs sm:text-sm uppercase tracking-widest text-gold-300 font-semibold mb-3"
+                   data-ta="சுபமுகூர்த்த நேரத்திற்கு இன்னும்..."
+                   data-en="Countdown to Sacred Muhurtham (13.12.2026 • 6:00 AM)">
+                    சுபமுகூர்த்த நேரத்திற்கு இன்னும்...
+                </p>
+                <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+                    <div class="bg-maroon-950/80 border border-gold-500/40 rounded-xl py-3 px-2">
+                        <div id="cd-days" class="font-royal text-xl sm:text-3xl font-bold text-gold-400">00</div>
+                        <div class="text-[11px] sm:text-xs text-turmeric-200 mt-1" data-ta="நாட்கள்" data-en="Days">நாட்கள்</div>
+                    </div>
+                    <div class="bg-maroon-950/80 border border-gold-500/40 rounded-xl py-3 px-2">
+                        <div id="cd-hours" class="font-royal text-xl sm:text-3xl font-bold text-gold-400">00</div>
+                        <div class="text-[11px] sm:text-xs text-turmeric-200 mt-1" data-ta="மணி" data-en="Hours">மணி</div>
+                    </div>
+                    <div class="bg-maroon-950/80 border border-gold-500/40 rounded-xl py-3 px-2">
+                        <div id="cd-mins" class="font-royal text-xl sm:text-3xl font-bold text-gold-400">00</div>
+                        <div class="text-[11px] sm:text-xs text-turmeric-200 mt-1" data-ta="நிமிடங்கள்" data-en="Mins">நிமிடங்கள்</div>
+                    </div>
+                    <div class="bg-maroon-950/80 border border-gold-500/40 rounded-xl py-3 px-2">
+                        <div id="cd-secs" class="font-royal text-xl sm:text-3xl font-bold text-gold-400">00</div>
+                        <div class="text-[11px] sm:text-xs text-turmeric-200 mt-1" data-ta="வினாடிகள்" data-en="Secs">வினாடிகள்</div>
+                    </div>
+                </div>
+                <div id="cd-status" class="mt-3 text-xs sm:text-sm text-gold-300 font-medium"></div>
+
+                <!-- Add to Calendar Button -->
+                <div class="mt-4">
+                    <button onclick="downloadCalendarInvite()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500 text-maroon-950 font-bold text-xs sm:text-sm hover:bg-gold-400 transition shadow cursor-pointer">
+                        <span>📅</span>
+                        <span data-ta="நாள்காட்டியில் சேர்க்க (Add to Calendar)" data-en="Save Date to Calendar (.ics)">நாள்காட்டியில் சேர்க்க (Add to Calendar)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- WEDDING EVENTS TIMELINE (2 MODERN GLASS CARDS WITH AS MONOGRAM BADGE) -->
+        <section id="events" class="space-y-6">
+            <div class="text-center space-y-2">
+                <!-- AS Logo Design #3: Modern Pill Badge Divider -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1 rounded-full bg-maroon-900 text-gold-300 border border-gold-400/60 shadow-sm">
+                    <span class="font-royal font-bold text-xs text-gold-400">AS</span>
+                    <span class="h-3 w-[1px] bg-gold-500/50"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest" data-ta="மங்கல நிகழ்வுகள்" data-en="WEDDING EVENTS">மங்கல நிகழ்வுகள்</span>
+                </div>
+                <h2 class="font-tamilSerif font-bold text-2xl sm:text-3xl text-maroon-900"
+                    data-ta="திருமண வைபவ விவரங்கள்"
+                    data-en="Auspicious Ceremony Schedule">
+                    திருமண வைபவ விவரங்கள்
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                <!-- Event 1: Engagement -->
+                <div class="modern-glass-card rounded-3xl p-6 sm:p-7 shadow-glass vibing-card relative overflow-hidden flex flex-col h-full">
+                    <div class="absolute top-3 right-4 font-royal font-bold text-3xl text-maroon-800/10 select-none">AS</div>
+                    <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-gold-400/40">
+                        <span class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-maroon-800 to-maroon-950 text-gold-300 flex items-center justify-center text-xl shadow">💍</span>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 block" data-ta="நிகழ்வு 01" data-en="EVENT 01">நிகழ்வு 01</span>
+                            <h3 class="font-tamilSerif font-bold text-xl text-maroon-900 leading-snug" data-ta="நிச்சயதார்த்தம்" data-en="Engagement Ceremony">நிச்சயதார்த்தம்</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-maroon-950 flex-1">
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold-600 font-bold shrink-0 mt-0.5">📅</span>
+                            <span class="leading-relaxed" data-ta="கார்த்திகை மாதம் 26ம் தேதி (12.12.2026) சனிக்கிழமை" data-en="Saturday, 12th December 2026 (Karthigai 26)">கார்த்திகை மாதம் 26ம் தேதி (12.12.2026) சனிக்கிழமை</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold-600 font-bold shrink-0 mt-0.5">⏰</span>
+                            <span class="leading-relaxed" data-ta="மாலை 5.00 மணி முதல் 8.00 மணிக்குள்" data-en="5:00 PM to 8:00 PM">மாலை 5.00 மணி முதல் 8.00 மணிக்குள்</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold-600 font-bold shrink-0 mt-0.5">📍</span>
+                            <span class="leading-relaxed" data-ta="சிவகாசி சைவ வேளாளர் சங்கம் திருமண மண்டபம், சிவகாசி" data-en="Sivakasi Saiva Vellalar Sangam Thirumana Mandapam, Sivakasi">சிவகாசி சைவ வேளாளர் சங்கம் திருமண மண்டபம், சிவகாசி</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Event 2: Muhurtham & Other Ceremonies Combined -->
+                <div class="modern-glass-card rounded-3xl p-6 sm:p-7 shadow-glass vibing-card relative overflow-hidden flex flex-col h-full border-maroon-800/40">
+                    <div class="absolute top-3 right-4 font-royal font-bold text-3xl text-maroon-800/10 select-none">AS</div>
+                    <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-gold-400/40">
+                        <span class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-maroon-950 flex items-center justify-center text-xl shadow">🪔</span>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800 block" data-ta="நிகழ்வு 02" data-en="EVENT 02">நிகழ்வு 02</span>
+                            <h3 class="font-tamilSerif font-bold text-xl text-maroon-900 leading-snug" data-ta="திருமண சுபமுகூர்த்தம் & இதர வைபவங்கள்" data-en="Muhurtham & Wedding Celebrations">திருமண சுபமுகூர்த்தம் & இதர வைபவங்கள்</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-maroon-950 flex-1">
+                        <li class="flex items-start gap-3">
+                            <span class="text-maroon-800 font-bold shrink-0 mt-0.5">📅</span>
+                            <span class="leading-relaxed" data-ta="கார்த்திகை மாதம் 27ம் தேதி (13.12.2026) ஞாயிற்றுக் கிழமை" data-en="Sunday, 13th December 2026 (Karthigai 27)">கார்த்திகை மாதம் 27ம் தேதி (13.12.2026) ஞாயிற்றுக் கிழமை</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-maroon-800 font-bold shrink-0 mt-0.5">⏰</span>
+                            <span class="leading-relaxed" data-ta="சுபமுகூர்த்தம்: காலை 6.00 மணிக்கு மேல் 7.50 மணிக்குள் (தனுசு லக்கனம்)" data-en="Muhurtham: 6:00 AM to 7:50 AM (Dhanusu Lagnam)">சுபமுகூர்த்தம்: காலை 6.00 மணிக்கு மேல் 7.50 மணிக்குள் (தனுசு லக்கனம்)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-maroon-800 font-bold shrink-0 mt-0.5">🛕</span>
+                            <span class="leading-relaxed" data-ta="முகூர்த்தம்: ரிசர்வ்லயன், அருள்மிகு செந்தில் முருகன் திருக்கோவில்" data-en="Muhurtham Venue: Arulmigu Senthil Murugan Temple, Reserve Line">முகூர்த்தம்: ரிசர்வ்லயன், அருள்மிகு செந்தில் முருகன் திருக்கோவில்</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-maroon-800 font-bold shrink-0 mt-0.5">🍽️</span>
+                            <span class="leading-relaxed" data-ta="இதர வைபவங்கள் & விருந்து: சிவகாசி சைவ வேளாளர் சங்கம் திருமண மண்டபம்" data-en="Celebrations & Feast: Sivakasi Saiva Vellalar Sangam Thirumana Mandapam">இதர வைபவங்கள் & விருந்து: சிவகாசி சைவ வேளாளர் சங்கம் திருமண மண்டபம்</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- VENUES & GOOGLE MAPS SECTION -->
+        <section id="venues" class="royal-card border-2 border-gold-500/70 rounded-3xl p-6 sm:p-8 shadow-glass space-y-6">
+            <div class="text-center space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600" data-ta="வழித்தடம் & வரைபடம்" data-en="LOCATIONS & DIRECTIONS">வழித்தடம் & வரைபடம்</span>
+                <h2 class="font-tamilSerif font-bold text-2xl sm:text-3xl text-maroon-900"
+                    data-ta="திருக்கோவில் & திருமண மண்டபம்"
+                    data-en="Temple & Marriage Hall Locations">
+                    திருக்கோவில் & திருமண மண்டபம்
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                <!-- 1. TEMPLE CARD: Location Button ONLY -->
+                <div class="modern-glass-card rounded-3xl p-6 sm:p-7 shadow-glass vibing-card flex flex-col justify-between text-center space-y-5 relative overflow-hidden">
+                    <span class="absolute top-3 left-4 font-royal text-xs font-bold text-gold-600/50">A•S</span>
+                    <div class="space-y-3 pt-2">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-maroon-800 text-gold-300 text-xs font-bold">
+                            <span>🛕</span>
+                            <span data-ta="சுபமுகூர்த்த திருக்கோவில்" data-en="Muhurtham Temple">சுபமுகூர்த்த திருக்கோவில்</span>
+                        </div>
+                        <h3 class="font-tamilSerif font-bold text-xl text-maroon-950"
+                            data-ta="அருள்மிகு செந்தில் முருகன் திருக்கோவில்"
+                            data-en="Arulmigu Senthil Murugan Temple">
+                            அருள்மிகு செந்தில் முருகன் திருக்கோவில்
+                        </h3>
+                        <p class="text-sm text-gray-700 leading-relaxed"
+                           data-ta="ரிசர்வ்லயன், சிவகாசி"
+                           data-en="Reserve Line, Sivakasi">
+                            ரிசர்வ்லயன், சிவகாசி
+                        </p>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Arulmigu+Senthil+Murugan+Temple+Reserve+Line+Sivakasi"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-maroon-800 to-maroon-950 text-gold-300 font-bold text-sm hover:brightness-110 transition shadow-md">
+                            <span>📍</span>
+                            <span data-ta="திருக்கோவில் Google Map திறக்க" data-en="Open Temple Location">திருக்கோவில் Google Map திறக்க</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. MANDAPAM CARD: Map QR Code + Location Button -->
+                <div class="modern-glass-card rounded-3xl p-6 sm:p-7 border-2 border-maroon-800/60 shadow-glass vibing-card flex flex-col justify-between text-center space-y-5 relative overflow-hidden">
+                    <span class="absolute top-3 right-4 font-royal text-xs font-bold text-maroon-800/40">A•S</span>
+                    <div class="space-y-2.5 pt-2">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500 text-maroon-950 text-xs font-extrabold">
+                            <span>🏛️</span>
+                            <span data-ta="நிச்சயதார்த்தம் & இதர வைபவங்கள்" data-en="Engagement & Reception Hall">நிச்சயதார்த்தம் & இதர வைபவங்கள்</span>
+                        </div>
+                        <h3 class="font-tamilSerif font-bold text-xl text-maroon-950"
+                            data-ta="சிவகாசி சைவ வேளாளர் சங்கம் திருமண மண்டபம்"
+                            data-en="Sivakasi Saiva Vellalar Sangam Thirumana Mandapam">
+                            சிவகாசி சைவ வேளாளர் சங்கம் திருமண மண்டபம்
+                        </h3>
+                        <p class="text-sm text-gray-700 leading-relaxed"
+                           data-ta="பிள்ளையார்கோவில் பஸ் ஸ்டாப் அருகில், சிவகாசி"
+                           data-en="Near Pillaiyarkovil Bus Stop, Sivakasi">
+                            பிள்ளையார்கோவில் பஸ் ஸ்டாப் அருகில், சிவகாசி
+                        </p>
+                    </div>
+
+                    <!-- Map QR Code for Mandapam -->
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="p-2.5 bg-white rounded-2xl border-2 border-gold-500 shadow-sm">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=4A0B10&bgcolor=FFFFFF&data=https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSivakasi%2BSaiva%2BVellalar%2BSangam%2BThirumana%2BMandapam%2BSivakasi"
+                                 alt="Mandapam Google Maps QR Code"
+                                 onerror="this.src='https://placehold.co/150x150/FFFDF5/4A0B10?text=Map+QR'"
+                                 class="w-32 h-32 rounded-lg">
+                        </div>
+                        <span class="text-[11px] font-semibold text-maroon-800 mt-1.5"
+                              data-ta="மண்டப வழித்தடத்திற்கு QR Code-ஐ ஸ்கேன் செய்யவும்"
+                              data-en="Scan QR Code for Mandapam Map">
+                            மண்டப வழித்தடத்திற்கு QR Code-ஐ ஸ்கேன் செய்யவும்
+                        </span>
+                    </div>
+
+                    <div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Sivakasi+Saiva+Vellalar+Sangam+Thirumana+Mandapam+Sivakasi"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-maroon-950 font-extrabold text-sm hover:brightness-110 transition shadow-md">
+                            <span>📍</span>
+                            <span data-ta="மண்டபம் Google Map திறக்க" data-en="Open Mandapam Location">மண்டபம் Google Map திறக்க</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INVITATION HOSTS (PARENTS ONLY - NO MOBILE NUMBERS) -->
+        <section class="royal-card border-2 border-gold-400/70 rounded-3xl p-6 sm:p-8 shadow-glass">
+            <p class="text-center text-sm sm:text-base font-medium text-maroon-950 max-w-2xl mx-auto leading-relaxed mb-6"
+               data-ta="இவர்களது திருமணம் பெரியோர்களால் நிச்சயிக்கப்பட்டு நடைபெற உள்ளதால் தாங்கள் தங்கள் குடும்ப சகிதம் வருகை தந்து மணமக்களை வாழ்த்தி ஆசீர்வதிக்குமாறு அன்புடன் அழைக்கின்றோம்."
+               data-en="With the blessings of elders, we cordially invite you and your family to grace this auspicious occasion with your presence and bless the newlyweds.">
+                இவர்களது திருமணம் பெரியோர்களால் நிச்சயிக்கப்பட்டு நடைபெற உள்ளதால் தாங்கள் தங்கள் குடும்ப சகிதம் வருகை தந்து மணமக்களை வாழ்த்தி ஆசீர்வதிக்குமாறு அன்புடன் அழைக்கின்றோம்.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+                <!-- Bride's Family -->
+                <div class="modern-glass-card rounded-2xl p-5 shadow-sm vibing-card">
+                    <p class="text-xs font-bold uppercase tracking-wider text-maroon-800 mb-2"
+                       data-ta="அவ்வண்ணமேகோரும் (மணமகள் வீட்டார்)"
+                       data-en="With Best Compliments From (Bride's Parents)">
+                        அவ்வண்ணமேகோரும் (மணமகள் வீட்டார்)
+                    </p>
+                    <h4 class="font-tamilSerif font-bold text-lg text-maroon-950"
+                        data-ta="P. சந்திரசேகர் (TNSTC நடத்துனர்)"
+                        data-en="P. Chandrasekar (TNSTC Conductor)">
+                        P. சந்திரசேகர் <span class="text-xs font-normal">(TNSTC நடத்துனர்)</span>
+                    </h4>
+                    <h4 class="font-tamilSerif font-bold text-lg text-maroon-950"
+                        data-ta="C. இராஜேஸ்வரி"
+                        data-en="C. Rajeshwari">
+                        C. இராஜேஸ்வரி
+                    </h4>
+                    <p class="text-xs sm:text-sm text-gray-700 mt-1" data-ta="சாத்தூர்" data-en="Sattur">சாத்தூர்</p>
+                </div>
+
+                <!-- Groom's Family -->
+                <div class="modern-glass-card rounded-2xl p-5 shadow-sm vibing-card">
+                    <p class="text-xs font-bold uppercase tracking-wider text-maroon-800 mb-2"
+                       data-ta="தங்கள் அன்புள்ள (மணமகன் வீட்டார்)"
+                       data-en="Cordially Invited By (Groom's Parents)">
+                        தங்கள் அன்புள்ள (மணமகன் வீட்டார்)
+                    </p>
+                    <h4 class="font-tamilSerif font-bold text-lg text-maroon-950"
+                        data-ta="V. மாரிமுத்து (வட்டார சுகாதார மேற்பார்வையாளர் ஓய்வு)"
+                        data-en="V. Marimuthu (Retd. Block Health Supervisor)">
+                        V. மாரிமுத்து <span class="text-xs font-normal">(வட்டார சுகாதார மேற்பார்வையாளர் ஓய்வு)</span>
+                    </h4>
+                    <h4 class="font-tamilSerif font-bold text-lg text-maroon-950"
+                        data-ta="M. மெய்யாத்தாள்"
+                        data-en="M. Meiyathal">
+                        M. மெய்யாத்தாள்
+                    </h4>
+                    <p class="text-xs sm:text-sm text-gray-700 mt-1" data-ta="வேண்டுராயபுரம்" data-en="Vendurayapuram">வேண்டுராயபுரம்</p>
+                </div>
+            </div>
+
+            <div class="mt-6 text-center">
+                <p class="inline-block px-5 py-2 rounded-full bg-gold-300/40 border border-gold-500 text-maroon-900 font-tamilSerif font-bold text-sm sm:text-base"
+                   data-ta="இருவீட்டார் அழைப்பு • தங்கள் நல்வரவை விரும்பும் சுற்றமும் - நட்பும்"
+                   data-en="Joint Invitation by Both Families • Relatives & Friends">
+                    இருவீட்டார் அழைப்பு • தங்கள் நல்வரவை விரும்பும் சுற்றமும் - நட்பும்
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer with AS Logo Design #4 (Diamond Royal Seal) & Share Invitation Option -->
+    <footer class="bg-maroon-950 text-turmeric-200 border-t-2 border-gold-500 py-10 px-4 text-center mt-10">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <!-- AS Logo Design #4: Diamond Double-Border Luxury Seal -->
+            <div class="flex justify-center mb-2">
+                <div class="w-16 h-16 rotate-45 border-2 border-gold-400 bg-maroon-900/90 flex items-center justify-center shadow-neon-gold relative">
+                    <div class="w-12 h-12 border border-gold-300/60 flex items-center justify-center">
+                        <span class="-rotate-45 font-royal font-bold text-lg text-gold-300 tracking-wider">AS</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="font-tamilSerif text-lg sm:text-xl text-gold-400 font-bold pt-2"
+               data-ta="M. அஜித்குமார் ♥ C. சோபியா"
+               data-en="M. Ajithkumar ♥ C. Sobiya">
+                M. அஜித்குமார் ♥ C. சோபியா
+            </p>
+            <p class="text-xs sm:text-sm text-turmeric-100/80"
+               data-ta="13.12.2026 • அருள்மிகு செந்தில் முருகன் திருக்கோவில் & சிவகாசி சைவ வேளாளர் சங்கம் திருமண மண்டபம்"
+               data-en="13.12.2026 • Arulmigu Senthil Murugan Temple & Sivakasi Saiva Vellalar Sangam Thirumana Mandapam">
+                13.12.2026 • அருள்மிகு செந்தில் முருகன் திருக்கோவில் & சிவகாசி சைவ வேளாளர் சங்கம் திருமண மண்டபம்
+            </p>
+            <div>
+                <button onclick="copyShareText()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-maroon-950 font-bold text-xs sm:text-sm hover:brightness-110 transition shadow-md cursor-pointer">
+                    <span>📤</span>
+                    <span id="share-btn-text" data-ta="அழைப்பிதழ் தகவலை நகலெடுக்க (Share Invitation)" data-en="Copy Invitation Details to Share">அழைப்பிதழ் தகவலை நகலெடுக்க (Share Invitation)</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        let currentLang = 'ta';
+
+        // 1. Toggle between Tamil and English
+        function toggleLanguage() {
+            currentLang = currentLang === 'ta' ? 'en' : 'ta';
+            document.documentElement.lang = currentLang;
+            document.getElementById('lang-label').textContent = currentLang === 'ta' ? 'English' : 'தமிழ்';
+
+            const elements = document.querySelectorAll('[data-ta][data-en]');
+            elements.forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+
+        // 2. Background Music & Welcome Overlay Entry
+        const bgMusic = document.getElementById('bg-music');
+        const welcomeOverlay = document.getElementById('welcome-overlay');
+        let isPlaying = false;
+        let useFallbackTrack = false;
+        let audioCtx = null;
+        let melodyTimer = null;
+
+        function updateMusicUI(playing) {
+            isPlaying = playing;
+            const icon = document.getElementById('music-icon');
+            if (icon) {
+                icon.textContent = playing ? '🔊' : '🔇';
+            }
+        }
+
+        // Pleasant Traditional Carnatic Mohanam Wedding Melody Generator (Fallback if song.mp3 is missing)
+        function startPleasantWeddingTrack() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return false;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                if (melodyTimer) {
+                    updateMusicUI(true);
+                    return true;
+                }
+
+                const notes = [
+                    { f: 261.63, d: 0.65 },
+                    { f: 293.66, d: 0.65 },
+                    { f: 329.63, d: 0.90 },
+                    { f: 392.00, d: 0.65 },
+                    { f: 440.00, d: 0.90 },
+                    { f: 523.25, d: 1.10 },
+                    { f: 440.00, d: 0.65 },
+                    { f: 392.00, d: 0.65 },
+                    { f: 329.63, d: 0.90 },
+                    { f: 293.66, d: 0.65 },
+                    { f: 329.63, d: 0.65 },
+                    { f: 261.63, d: 1.30 }
+                ];
+
+                let step = 0;
+                const playNextNote = () => {
+                    if (!isPlaying || !audioCtx) return;
+                    const note = notes[step % notes.length];
+                    const now = audioCtx.currentTime;
+
+                    const osc1 = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc1.type = 'sine';
+                    osc2.type = 'triangle';
+                    osc1.frequency.setValueAtTime(note.f, now);
+                    osc2.frequency.setValueAtTime(note.f * 2, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + note.d + 0.35);
+
+                    const subGain = audioCtx.createGain();
+                    subGain.gain.setValueAtTime(0.25, now);
+
+                    osc1.connect(gain);
+                    osc2.connect(subGain);
+                    subGain.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc1.stop(now + note.d + 0.4);
+                    osc2.stop(now + note.d + 0.4);
+
+                    step++;
+                    melodyTimer = setTimeout(playNextNote, note.d * 1000);
+                };
+
+                updateMusicUI(true);
+                playNextNote();
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function stopPleasantWeddingTrack() {
+            if (melodyTimer) {
+                clearTimeout(melodyTimer);
+                melodyTimer = null;
+            }
+        }
+
+        function playWeddingAudio() {
+            if (useFallbackTrack) {
+                startPleasantWeddingTrack();
+                return;
+            }
+
+            if (!bgMusic) return;
+            bgMusic.volume = 0.85;
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    updateMusicUI(true);
+                }).catch(() => {
+                    if (bgMusic.error || bgMusic.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+                        useFallbackTrack = true;
+                        startPleasantWeddingTrack();
+                    } else {
+                        updateMusicUI(false);
+                    }
+                });
+            }
+        }
+
+        function enterInvitation() {
+            if (welcomeOverlay) {
+                welcomeOverlay.classList.add('hidden-screen');
+            }
+            playWeddingAudio();
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                if (useFallbackTrack) {
+                    stopPleasantWeddingTrack();
+                } else if (bgMusic) {
+                    bgMusic.pause();
+                }
+                updateMusicUI(false);
+            } else {
+                playWeddingAudio();
+            }
+        }
+
+        // 3. Live Countdown Timer to 13.12.2026 06:00:00 AM IST
+        function updateCountdown() {
+            const muhurthamDate = new Date('2026-12-13T06:00:00+05:30').getTime();
+            const now = new Date().getTime();
+            const distance = muhurthamDate - now;
+
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minsEl = document.getElementById('cd-mins');
+            const secsEl = document.getElementById('cd-secs');
+            const statusEl = document.getElementById('cd-status');
+
+            if (distance <= 0) {
+                daysEl.textContent = '00';
+                hoursEl.textContent = '00';
+                minsEl.textContent = '00';
+                secsEl.textContent = '00';
+                statusEl.textContent = currentLang === 'ta'
+                    ? '🎉 சுபமுகூர்த்த மங்கல நிகழ்வு இனிதே நடைபெறுகிறது!'
+                    : '🎉 The Auspicious Wedding Ceremony is Happening Today!';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minsEl.textContent = String(minutes).padStart(2, '0');
+            secsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        // 4. Create Floating Marigold & Jasmine Petals
+        function createFloatingPetals() {
+            const container = document.getElementById('petals-container');
+            if (!container) return;
+            const petalSymbols = ['🌼', '🌸', '✨'];
+            const totalPetals = 14;
+
+            for (let i = 0; i < totalPetals; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal text-sm sm:text-base opacity-70';
+                petal.textContent = petalSymbols[i % petalSymbols.length];
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.animationDuration = `${9 + Math.random() * 10}s`;
+                petal.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(petal);
+            }
+        }
+
+        // 5. Download .ics Calendar Event
+        function downloadCalendarInvite() {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Wedding Invitation//Ajithkumar & Sobiya//TA',
+                'BEGIN:VEVENT',
+                'DTSTART:20261213T003000Z',
+                'DTEND:20261213T022000Z',
+                'SUMMARY:திருமண விழா - M. அஜித்குமார் & C. சோபியா (Wedding)',
+                'DESCRIPTION:சுபமுகூர்த்தம்: அருள்மிகு செந்தில் முருகன் திருக்கோவில், ரிசர்வ்லயன், சிவகாசி. இதர வைபவங்கள்: சிவகாசி சைவ வேளாளர் சங்கம் திருமண மண்டபம்.',
+                'LOCATION:Arulmigu Senthil Murugan Temple, Reserve Line, Sivakasi',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Ajithkumar_Sobiya_Wedding.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 6. Copy Invitation Summary without Phone Numbers using execCommand
+        function copyShareText() {
+            const shareText = `திருமண விழா அழைப்பிதழ்\nமணமக்கள்: M. அஜித்குமார் B.Sc., DHI., HDCA., & C. சோபியா B.Sc., B.Ed.,\nநிச்சயதார்த்தம்: 12.12.2026 மாலை 5.00 - 8.00 மணி (சிவகாசி சைவ வேளாளர் சங்கம் திருமண மண்டபம்)\nசுபமுகூர்த்தம்: 13.12.2026 காலை 6.00 - 7.50 மணி (ரிசர்வ்லயன், அருள்மிகு செந்தில் முருகன் திருக்கோவில், சிவகாசி)\nதிருக்கோவில் Google Map: https://www.google.com/maps/search/?api=1&query=Arulmigu+Senthil+Murugan+Temple+Reserve+Line+Sivakasi\nமண்டபம் Google Map: https://www.google.com/maps/search/?api=1&query=Sivakasi+Saiva+Vellalar+Sangam+Thirumana+Mandapam+Sivakasi`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = shareText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+
+            const btnText = document.getElementById('share-btn-text');
+            const original = btnText.textContent;
+            btnText.textContent = currentLang === 'ta' ? '✅ அழைப்பிதழ் & மேப் லிங்க் நகலெடுக்கப்பட்டது!' : '✅ Invitation & Map Links Copied!';
+            setTimeout(() => {
+                btnText.textContent = original;
+            }, 3000);
+        }
+
+        // Initialize on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            createFloatingPetals();
+
+            if (bgMusic) {
+                bgMusic.addEventListener('error', () => {
+                    useFallbackTrack = true;
+                    if (isPlaying) {
+                        startPleasantWeddingTrack();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
