@@ -202,7 +202,7 @@
 </head>
 <body class="font-tamilSans text-maroon-950 antialiased selection:bg-maroon-800 selection:text-gold-300 overflow-x-hidden notranslate">
 
-    <!-- Welcome Screen Overlay (Opens invitation & starts song.mp3 on tap) -->
+    <!-- Welcome Screen Overlay (Opens invitation & plays song.mp3 on tap) -->
     <div id="welcome-overlay" role="dialog" aria-modal="true">
         <div class="max-w-md w-full rounded-3xl border-2 border-gold-400/70 bg-maroon-950/80 backdrop-blur-md p-8 shadow-neon-gold space-y-5">
             <div class="w-20 h-20 mx-auto rounded-full border-2 border-gold-400 bg-maroon-900 flex items-center justify-center shadow-lg float-emblem">
@@ -235,7 +235,7 @@
         </div>
     </div>
 
-    <!-- Background Wedding Song (Place your 'song.mp3' in the same folder; fallback Carnatic wedding track plays if missing) -->
+    <!-- Background Wedding Song (Only song.mp3) -->
     <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
 
     <!-- Floating Flower Petals Container -->
@@ -270,7 +270,7 @@
                 <!-- Background Music Play/Pause Button -->
                 <button onclick="toggleMusic()" id="music-toggle"
                         class="px-3 py-1.5 rounded-full bg-maroon-800 border border-gold-400/70 text-gold-300 text-xs sm:text-sm font-semibold hover:bg-maroon-900 transition shadow-md flex items-center gap-1.5 cursor-pointer">
-                    <span id="music-icon">🔊</span>
+                    <span id="music-icon">🔇</span>
                     <span id="music-label" data-ta="பாடல்" data-en="Music">பாடல்</span>
                 </button>
 
@@ -714,13 +714,10 @@
             });
         }
 
-        // 2. Background Music & Welcome Overlay Entry
+        // 2. Background Music (song.mp3 ONLY) & Welcome Overlay Entry
         const bgMusic = document.getElementById('bg-music');
         const welcomeOverlay = document.getElementById('welcome-overlay');
         let isPlaying = false;
-        let useFallbackTrack = false;
-        let audioCtx = null;
-        let melodyTimer = null;
 
         function updateMusicUI(playing) {
             isPlaying = playing;
@@ -730,95 +727,7 @@
             }
         }
 
-        // Pleasant Traditional Carnatic Mohanam Wedding Melody Generator (Fallback if song.mp3 is missing)
-        function startPleasantWeddingTrack() {
-            try {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContextClass) return false;
-                if (!audioCtx) {
-                    audioCtx = new AudioContextClass();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-
-                if (melodyTimer) {
-                    updateMusicUI(true);
-                    return true;
-                }
-
-                const notes = [
-                    { f: 261.63, d: 0.65 },
-                    { f: 293.66, d: 0.65 },
-                    { f: 329.63, d: 0.90 },
-                    { f: 392.00, d: 0.65 },
-                    { f: 440.00, d: 0.90 },
-                    { f: 523.25, d: 1.10 },
-                    { f: 440.00, d: 0.65 },
-                    { f: 392.00, d: 0.65 },
-                    { f: 329.63, d: 0.90 },
-                    { f: 293.66, d: 0.65 },
-                    { f: 329.63, d: 0.65 },
-                    { f: 261.63, d: 1.30 }
-                ];
-
-                let step = 0;
-                const playNextNote = () => {
-                    if (!isPlaying || !audioCtx) return;
-                    const note = notes[step % notes.length];
-                    const now = audioCtx.currentTime;
-
-                    const osc1 = audioCtx.createOscillator();
-                    const osc2 = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-
-                    osc1.type = 'sine';
-                    osc2.type = 'triangle';
-                    osc1.frequency.setValueAtTime(note.f, now);
-                    osc2.frequency.setValueAtTime(note.f * 2, now);
-
-                    gain.gain.setValueAtTime(0.0001, now);
-                    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + note.d + 0.35);
-
-                    const subGain = audioCtx.createGain();
-                    subGain.gain.setValueAtTime(0.25, now);
-
-                    osc1.connect(gain);
-                    osc2.connect(subGain);
-                    subGain.connect(gain);
-                    gain.connect(audioCtx.destination);
-
-                    osc1.start(now);
-                    osc2.start(now);
-                    osc1.stop(now + note.d + 0.4);
-                    osc2.stop(now + note.d + 0.4);
-
-                    step++;
-                    melodyTimer = setTimeout(playNextNote, note.d * 1000);
-                };
-
-                updateMusicUI(true);
-                playNextNote();
-                return true;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        function stopPleasantWeddingTrack() {
-            if (melodyTimer) {
-                clearTimeout(melodyTimer);
-                melodyTimer = null;
-            }
-        }
-
         function playWeddingAudio() {
-            if (useFallbackTrack) {
-                startPleasantWeddingTrack();
-                return;
-            }
-
             if (!bgMusic) return;
             bgMusic.volume = 0.85;
             const playPromise = bgMusic.play();
@@ -826,12 +735,7 @@
                 playPromise.then(() => {
                     updateMusicUI(true);
                 }).catch(() => {
-                    if (bgMusic.error || bgMusic.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
-                        useFallbackTrack = true;
-                        startPleasantWeddingTrack();
-                    } else {
-                        updateMusicUI(false);
-                    }
+                    updateMusicUI(false);
                 });
             }
         }
@@ -844,12 +748,9 @@
         }
 
         function toggleMusic() {
+            if (!bgMusic) return;
             if (isPlaying) {
-                if (useFallbackTrack) {
-                    stopPleasantWeddingTrack();
-                } else if (bgMusic) {
-                    bgMusic.pause();
-                }
+                bgMusic.pause();
                 updateMusicUI(false);
             } else {
                 playWeddingAudio();
@@ -959,15 +860,6 @@
             updateCountdown();
             setInterval(updateCountdown, 1000);
             createFloatingPetals();
-
-            if (bgMusic) {
-                bgMusic.addEventListener('error', () => {
-                    useFallbackTrack = true;
-                    if (isPlaying) {
-                        startPleasantWeddingTrack();
-                    }
-                });
-            }
         });
     </script>
 </body>
